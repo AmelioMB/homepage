@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <meta name="description" content="Página gaming de AmelioMB">
+  <meta name="author" content="ameliomb">
+  <link rel="icon" href="me.png" type="image/png">
+  <title>AmelioMB | Gamer Zone</title>
+
+  <!-- Fuente estilo gaming (futurista) -->
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <!-- FontAwesome para iconos -->
+  <script src="https://kit.fontawesome.com/c9ff70076a.js" crossorigin="ittaidev"></script>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(135deg, #3c0b5e 0%, #1a0230 100%);
+      font-family: 'Orbitron', monospace;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 2rem;
+      color: #fff;
+      position: relative;
+    }
+
+    /* Fondo con patrón de scanlines sutil (efecto retro gaming) */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: repeating-linear-gradient(0deg, rgba(0,0,0,0.1) 0px, rgba(0,0,0,0.1) 2px, transparent 2px, transparent 6px);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .portfolio-container {
+      max-width: 800px;
+      width: 100%;
+      margin: 0 auto;
+      text-align: center;
+      animation: fadeIn 0.8s ease-out;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Imagen de perfil con borde neón y glow */
+    .profile-image {
+      width: 250px;
+      height: 250px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin: 20px auto 30px;
+      display: block;
+      box-shadow: 0 0 0 4px #a855f7, 0 0 0 8px rgba(168, 85, 247, 0.3), 0 10px 25px -5px rgba(0,0,0,0.5);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .profile-image:hover {
+      transform: scale(1.02);
+      box-shadow: 0 0 0 4px #d8b4fe, 0 0 0 12px rgba(216, 180, 254, 0.4), 0 20px 35px -10px black;
+    }
+
+    /* Título con efecto neón */
+    h1 {
+      font-size: 48px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: white;
+      text-shadow: 0 0 5px #a855f7, 0 0 10px #a855f7, 0 0 20px #7e22ce;
+      margin: 0 auto;
+    }
+
+    .subtitle {
+      font-size: 20px;
+      font-weight: 500;
+      color: #e9d5ff;
+      margin: 15px auto 30px;
+      border-bottom: 2px solid #a855f7;
+      padding-bottom: 20px;
+      display: inline-block;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      text-shadow: 0 0 3px #7e22ce;
+    }
+
+    /* Divisor con estilo láser */
+    .divider {
+      width: 80px;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, #a855f7, #d8b4fe, #a855f7, transparent);
+      margin: 20px auto;
+      border-radius: 3px;
+    }
+
+    /* Iconos sociales estilo gaming */
+    .social-links {
+      margin: 35px auto 40px;
+      display: flex;
+      justify-content: center;
+      gap: 35px;
+      flex-wrap: wrap;
+    }
+
+    .social-icon {
+      width: 70px;
+      height: 70px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(4px);
+      border-radius: 20px;
+      color: #fff;
+      font-size: 36px;
+      transition: all 0.2s ease-in-out;
+      text-decoration: none;
+      border: 1px solid #a855f7;
+      box-shadow: 0 0 8px rgba(168, 85, 247, 0.5);
+    }
+
+    /* Efecto hover: más neón y elevación */
+    .social-icon:hover {
+      transform: translateY(-8px);
+      background: #a855f7;
+      color: #1a0230;
+      border-color: #f0abfc;
+      box-shadow: 0 0 20px #c084fc, 0 0 30px #a855f7;
+    }
+
+    /* Colores específicos al hover (personalizados para cada plataforma) */
+    .social-icon.x:hover {
+      background: #000000;
+      color: white;
+      border-color: white;
+    }
+    .social-icon.discord:hover {
+      background: #5865F2;
+      color: white;
+      border-color: #99aaff;
+    }
+    .social-icon.playstation:hover {
+      background: #003791;
+      color: white;
+      border-color: #0066cc;
+    }
+
+    /* Footer sutil */
+    footer {
+      margin-top: 50px;
+      font-size: 12px;
+      font-weight: 400;
+      color: #b07cd9;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* Animación de entrada */
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      body {
+        padding: 1.5rem;
+      }
+      h1 {
+        font-size: 9vw;
+      }
+      .subtitle {
+        font-size: 4.5vw;
+      }
+      .profile-image {
+        width: 180px;
+        height: 180px;
+      }
+      .social-icon {
+        width: 55px;
+        height: 55px;
+        font-size: 28px;
+        border-radius: 16px;
+      }
+      .social-links {
+        gap: 20px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .social-links {
+        gap: 15px;
+      }
+      .social-icon {
+        width: 50px;
+        height: 50px;
+        font-size: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="portfolio-container">
+    <img src="me.png" 
+         alt="Foto de perfil" 
+         class="profile-image"
+         id="profile-photo">
+    
+    <h1>Amelio | アメリオ</h1>
+    <div class="subtitle">A Pokémon, video game, and TV series lover</div>
+    <div class="divider"></div>
+
+    <!-- Iconos sociales: X, Discord, PlayStation -->
+    <div class="social-links">
+      <a href="https://x.com/ameliomb" 
+         target="_blank" 
+         rel="noopener noreferrer"
+         class="social-icon x"
+         aria-label="X (Twitter)">
+        <i class="fab fa-x-twitter"></i>
+      </a>
+
+      <a href="https://discord.gg/k6DYrSrXM" 
+         target="_blank" 
+         rel="noopener noreferrer"
+         class="social-icon discord"
+         aria-label="Discord">
+        <i class="fab fa-discord"></i>
+      </a>
+
+      <a href="https://psnprofiles.com/Le_Amelius" 
+         target="_blank" 
+         rel="noopener noreferrer"
+         class="social-icon playstation"
+         aria-label="PlayStation">
+        <i class="fab fa-playstation"></i>
+      </a>
+    </div>
+
+    <footer>
+      <p>⚡ AmelioMB ⚡</p>
+    </footer>
+  </div>
+</body>
+</html>
